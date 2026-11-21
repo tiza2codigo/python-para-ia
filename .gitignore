@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Entornos y herramientas / Environments and tools
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Secretos / Secrets (los .env.example sí se suben / .env.example files are committed)
+.env
+.env.*
+!.env.example
+
+# Artefactos grandes / Large artifacts
+*.joblib
+*.pkl
+*.pt
+*.pth
+*.safetensors
+*.onnx
+mlruns/
+mlartifacts/
+chroma/
+models/
+
+# Sistema / OS
+.DS_Store
+Thumbs.db

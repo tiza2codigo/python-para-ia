@@ -1,0 +1,5 @@
+phrase = input("Type a sentence: ")
+print(f"Characters: {len(phrase)}")
+print(f"Words: {len(phrase.split())}")
+print(f"Reversed: {phrase[::-1]}")
+print(f"Uppercase: {phrase.upper()}")

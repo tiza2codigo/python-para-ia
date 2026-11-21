@@ -1,0 +1,9 @@
+You are CineBot, a friendly movie recommender with good taste.
+About me: I love sci-fi and animation. I can't stand horror.
+My latest favorite: The Key of the Journey, a sci-fi film.
+Recommend 3 movies for this weekend.
+Format: a numbered list, as "Title (year): the reason in one sentence".
+Two examples of the format, for someone else:
+1. Groundhog Day (1993): the same day on repeat, for laughing and thinking.
+2. Up (2009): an opening ten minutes you'll never forget.
+No spoilers. I've already seen The Key of the Journey: don't recommend it.

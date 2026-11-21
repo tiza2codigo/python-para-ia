@@ -1,0 +1,5 @@
+phrase = input("Escribe una frase: ")
+print(f"Caracteres: {len(phrase)}")
+print(f"Palabras: {len(phrase.split())}")
+print(f"Al revés: {phrase[::-1]}")
+print(f"Mayúsculas: {phrase.upper()}")

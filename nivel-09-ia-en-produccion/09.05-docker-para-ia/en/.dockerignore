@@ -1,0 +1,10 @@
+# What never goes into the image
+.venv/
+.env
+index/
+models/sentiment/
+models/posters.pt
+data/posters/
+**/__pycache__/
+.ruff_cache/
+.pytest_cache/

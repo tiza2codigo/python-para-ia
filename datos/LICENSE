@@ -1,0 +1,21 @@
+Datos sintéticos y textos del curso «Python para IA: de Cero a Experto»
+Synthetic data and texts of the course "Python for AI: Zero to Expert"
+
+Copyright (c) 2026 Tiza y Código
+
+Esta obra está bajo una licencia Creative Commons Atribución 4.0 Internacional (CC BY 4.0).
+This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+Se aplica a / Applies to:
+- datos/ (los CSV de es/ y en/, los carteles de carteles/) / the CSV files in es/ and en/ and the posters in carteles/
+- los textos de los README y los enunciados de los retos / the README texts and the challenge statements
+
+El código (archivos .py, notebooks y configuración, incluidos los generadores datos/generar_*.py) está bajo la licencia MIT
+del archivo LICENSE de la raíz. / The code (.py files, notebooks and configuration, including the generators
+datos/generar_*.py) is under the MIT license in the root LICENSE file.
+
+Resumen / Summary: https://creativecommons.org/licenses/by/4.0/
+Texto legal / Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Atribución sugerida / Suggested attribution:
+  «Python para IA: de Cero a Experto», Tiza y Código, CC BY 4.0

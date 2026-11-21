@@ -1,0 +1,79 @@
+"""La API de CineBot: el catálogo, el recomendador y el asistente."""
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+from cinebot.assistant import Assistant
+from cinebot.data import load_catalog
+from cinebot.ml import recommend
+
+COLUMNS = ["movie_id", "title", "year", "genre", "rating"]
+state = {}
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    state["catalog"] = load_catalog()
+    yield
+
+
+app = FastAPI(title="CineBot", lifespan=lifespan)
+
+
+class Question(BaseModel):
+    question: str
+    history: list[dict] = []
+
+
+class RecommendRequest(BaseModel):
+    title: str
+    k: int = 5
+
+
+def rows(movies) -> list[dict]:
+    return movies[COLUMNS].to_dict(orient="records")
+
+
+@app.get("/health")
+def health() -> dict:
+    return {"status": "ok"}
+
+
+@app.get("/movies")
+def movies(genre: str | None = None, min_rating: float = 0.0) -> list[dict]:
+    catalog = state["catalog"]
+    found = catalog[catalog["rating"] >= min_rating]
+    if genre:
+        found = found[found["genre"].str.lower() == genre.lower()]
+    return rows(found.nlargest(10, "rating"))
+
+
+@app.get("/movies/{movie_id}")
+def movie(movie_id: int) -> dict:
+    catalog = state["catalog"]
+    found = catalog[catalog["movie_id"] == movie_id]
+    if found.empty:
+        raise HTTPException(404, "Esa película no existe")
+    return rows(found)[0]
+
+
+@app.get("/titles")
+def titles() -> list[str]:
+    return sorted(state["catalog"]["title"])
+
+
+@app.post("/recommend")
+def recommend_movies(request: RecommendRequest) -> list[dict]:
+    try:
+        return rows(recommend(request.title, k=request.k))
+    except KeyError:
+        raise HTTPException(404, "Esa película no está en el catálogo")
+
+
+@app.post("/ask")
+def ask(request: Question) -> dict:
+    bot = Assistant()
+    bot.messages = request.history
+    answer = bot.ask(request.question)
+    return {"answer": answer, "sources": bot.sources, "calls": bot.calls}
